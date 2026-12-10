@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-obsidian: #070606;
+  --color-obsidian-soft: #100C0D;
+  --color-maroon-deep: #24060A;
+  --color-maroon: #460B14;
+  --color-maroon-rich: #63101C;
+  --color-crimson: #B91C2C;
+  --color-gold: #D4AF37;
+  --color-gold-light: #F3D98B;
+  --color-gold-muted: #9E7F29;
+  --color-ivory: #F5EFE6;
+  --color-ivory-muted: #C9BCAE;
+}
+
+@layer base {
+  html {
+    background-color: #070606;
+    color: #F5EFE6;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.text-gold-gradient {
+  background: linear-gradient(135deg, #F6E29B 0%, #D4AF37 45%, #B58E24 72%, #F3D98B 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-royal-gold {
+  background: linear-gradient(135deg, #E5C45F 0%, #C9A02E 52%, #A67E1B 100%);
+}
+
+.bg-royal-gold:hover {
+  background: linear-gradient(135deg, #F3D98B 0%, #D9B03C 52%, #B88D22 100%);
+}
+
+.bg-royal-maroon {
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 0%, rgba(185, 28, 44, 0.28), transparent 65%),
+    radial-gradient(ellipse 65% 60% at 15% 100%, rgba(212, 175, 55, 0.14), transparent 60%),
+    linear-gradient(165deg, #4B0C16 0%, #2B060C 52%, #180407 100%);
+}
+
+.royal-lattice {
+  background-image:
+    linear-gradient(45deg, rgba(212, 175, 55, 0.045) 1px, transparent 1px),
+    linear-gradient(-45deg, rgba(212, 175, 55, 0.045) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gold-twinkle {
+  0%, 100% {
+    opacity: 0.15;
+    transform: scale(0.8) translateY(0px);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.2) translateY(-6px);
+  }
+}
+
+.animate-mandala-slow {
+  animation: slow-spin 110s linear infinite;
+}
+
+.animate-mandala-reverse {
+  animation: slow-spin 140s linear infinite reverse;
+}
+
+.animate-gold-twinkle {
+  animation: gold-twinkle 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-mandala-slow,
+  .animate-mandala-reverse,
+  .animate-gold-twinkle {
+    animation: none;
+  }
+}
