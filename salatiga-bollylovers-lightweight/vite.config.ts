@@ -6,7 +6,9 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    base: '/SalatigaBollylovers/',
+    // GitHub Pages project sites need a repository prefix. Vercel serves
+    // this project from the domain root, so it uses "/".
+    base: process.env.GITHUB_PAGES === 'true' ? '/SalatigaBollylovers/' : '/',
     plugins: [
       react(),
       tailwindcss(),
