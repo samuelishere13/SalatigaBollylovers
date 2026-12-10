@@ -35,6 +35,8 @@ jobs:
 
       - name: Build website
         working-directory: ./salatiga-bollylovers-lightweight
+        env:
+          GITHUB_PAGES: 'true'
         run: npm run build
 
       - name: Upload website
